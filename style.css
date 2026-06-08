@@ -1,0 +1,165 @@
+/* --- ESTILO GERAL (Dark Mode) --- */
+body {
+    background-color: #121214;
+    color: #e1e1e6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 30px;
+    text-align: center;
+}
+
+h1 { color: #ffffff; }
+hr { border: 1px solid #29292e; margin: 30px 0; }
+
+/* Força todos os títulos de raridade para MAIÚSCULO */
+h3, .input-titulo-raridade {
+    text-transform: uppercase;
+}
+
+/* --- ÁREA DOS CARDS DE RARIDADE --- */
+#configuracao-raridades {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: #202024;
+    padding: 20px;
+    border-radius: 8px;
+    width: 200px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border-top: 4px solid #555;
+    position: relative;
+}
+
+/* Botão X para apagar raridade */
+.btn-remover-card {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #ff4655;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-remover-card:hover { color: #ff707b; }
+
+/* --- CAMPOS DE DIGITAÇÃO E BOTÃO --- */
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    background-color: #121214;
+    border: 1px solid #323238;
+    color: #fff;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #8257e5;
+}
+
+button {
+    background-color: #8257e5;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover { background-color: #996dff; }
+
+/* Botão de Adicionar Nova Raridade */
+#btn-nova-raridade {
+    background-color: #29292e;
+    font-size: 15px;
+    padding: 10px 20px;
+    border: 1px dashed #555;
+    color: #a8a8b3;
+}
+
+#btn-nova-raridade:hover { background-color: #323238; color: #fff; border-color: #8257e5; }
+#btn-nova-raridade:disabled { background-color: #1a1a1e; color: #444; border-color: #333; cursor: not-allowed; }
+
+/* --- TABELA DE RESULTADOS --- */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #202024;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th { background-color: #29292e; padding: 15px; color: #fff; }
+td { padding: 12px; border-bottom: 1px solid #323238; }
+
+/* --- TOOLTIPS (Ícones de Informação) --- */
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    margin-right: 5px;
+}
+
+.icone-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background-color: #555;
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+.tooltip-container .tooltip-texto {
+    visibility: hidden;
+    width: 220px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -110px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    font-weight: normal;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.4);
+}
+
+.tooltip-container .tooltip-texto::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.tooltip-container:hover .tooltip-texto {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 1s;
+}

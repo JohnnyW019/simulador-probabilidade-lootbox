@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Loot Box - Estatística</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>SIMULADOR DE PROBABILIDADE PARA LOOT BOXES</h1>
+    
+    <div style="background-color: #202024; padding: 20px 30px; border-radius: 8px; max-width: 900px; margin: 0 auto 30px auto; color: #a8a8b3; text-align: justify; line-height: 1.6; border-left: 5px solid #8257e5; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <p style="margin-top: 0; color: #fff; font-size: 18px;"><strong>Sobre a Ferramenta</strong></p>
+        <p style="margin-bottom: 0;">Este simulador foi desenvolvido para demonstrar de forma prática a estatística por trás dos sistemas de recompensas aleatórias (Loot Boxes e mecânicas de Gacha). Configure itens, probabilidades teóricas e Sistemas de Garantia (Pity). Ao simular múltiplas aberturas, o software compara a <b>Frequência Relativa</b> (o resultado prático dos sorteios) com a <b>Probabilidade Teórica</b> (o que era matematicamente esperado). Isso permite a visualização direta da <i>Lei dos Grandes Números</i> e demonstra como a introdução de sistemas de garantia altera a distribuição probabilística real.</p>
+    </div>
+
+    <div id="configuracao-raridades">
+        
+        <div class="card" style="border-top-color: #04d361;">
+            <h3 class="raridade-titulo" style="color: #04d361; margin-top: 0;">Comum</h3>
+            <label>
+                <div class="tooltip-container"><span class="icone-info">?</span><span class="tooltip-texto">Defina como o item será chamado. Esse nome ajuda a identificar o prêmio nos resultados gerados pela tabela.</span></div>Nome do Item:
+            </label>
+            <input type="text" class="input-nome" placeholder="Ex: Item A">
+            <label>
+                <div class="tooltip-container"><span class="icone-info">?</span><span class="tooltip-texto">A chance (em porcentagem) deste item ser sorteado. A soma de todas as probabilidades de todas as raridades deve ser exatamente 100%.</span></div>Probabilidade (%):
+            </label>
+            <input type="number" class="input-prob" placeholder="Ex: 70" min="0" max="100">
+            <label style="color: #a8a8b3; font-size: 14px;">
+                <div class="tooltip-container"><span class="icone-info">?</span><span class="tooltip-texto">Intervenção na probabilidade. Define um número máximo de caixas que podem ser abertas sem este item. Ao atingir o limite, o item é garantido na próxima caixa.</span></div>Garantia (Caixas):
+            </label>
+            <input type="number" class="input-gar" placeholder="Ex: 50 (Opcional)" min="1">
+        </div>
+
+        <div class="card" style="border-top-color: #258cfb;">
+            <h3 class="raridade-titulo" style="color: #258cfb; margin-top: 0;">Raro</h3>
+            <label>Nome do Item:</label><input type="text" class="input-nome" placeholder="Ex: Item B">
+            <label>Probabilidade (%):</label><input type="number" class="input-prob" placeholder="Ex: 20" min="0" max="100">
+            <label style="color: #a8a8b3; font-size: 14px;">Garantia (Caixas):</label><input type="number" class="input-gar" placeholder="Ex: 50 (Opcional)" min="1">
+        </div>
+
+        <div class="card" style="border-top-color: #8257e5;">
+            <h3 class="raridade-titulo" style="color: #8257e5; margin-top: 0;">Épico</h3>
+            <label>Nome do Item:</label><input type="text" class="input-nome" placeholder="Ex: Item C">
+            <label>Probabilidade (%):</label><input type="number" class="input-prob" placeholder="Ex: 8" min="0" max="100">
+            <label style="color: #a8a8b3; font-size: 14px;">Garantia (Caixas):</label><input type="number" class="input-gar" placeholder="Ex: 50 (Opcional)" min="1">
+        </div>
+
+        <div class="card" style="border-top-color: #ff4655;">
+            <h3 class="raridade-titulo" style="color: #ff4655; margin-top: 0;">Lendário</h3>
+            <label>Nome do Item:</label><input type="text" class="input-nome" placeholder="Ex: Item D">
+            <label>Probabilidade (%):</label><input type="number" class="input-prob" placeholder="Ex: 2" min="0" max="100">
+            <label style="color: #a8a8b3; font-size: 14px;">Garantia (Caixas):</label><input type="number" class="input-gar" placeholder="Ex: 50 (Opcional)" min="1">
+        </div>
+
+    </div>
+
+    <div style="display: flex; justify-content: center; align-items: center; margin: 20px auto;">
+        <button id="btn-nova-raridade">+ Adicionar Nova Raridade</button>
+        
+        <div id="tooltip-limite" class="tooltip-container" style="display: none; margin-left: 10px;">
+            <span class="icone-info" style="background-color: #ff4655;">!</span>
+            <span class="tooltip-texto">O limite máximo de 3 novas raridades foi atingido. Isso garante a estabilidade visual do simulador na tela.</span>
+        </div>
+    </div>
+
+    <hr>
+
+    <div>
+        <label style="font-size: 18px; display: block; margin-bottom: 10px;">Quantidade de Caixas para Abrir:</label>
+        <input type="number" id="qtd-aberturas" placeholder="Ex: 1000" min="1" style="width: 200px; text-align: center; font-size: 16px;">
+        <br><br>
+        <button id="btn-simular">Executar Simulação</button>
+    </div>
+
+    <div id="mensagem-erro" style="color: #ff4655; margin-top: 15px; font-weight: bold;"></div>
+    <div id="resultados-simulacao" style="margin-top: 30px;"></div>
+
+    <div style="width: 80%; margin: 30px auto; background-color: #202024; padding: 20px; border-radius: 8px;">
+        <canvas id="graficoResultados"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
